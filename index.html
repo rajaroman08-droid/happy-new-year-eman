@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy New Year Eman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gaegu:wght@400;700&family=Great+Vibes&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#3b2a2a; --pink:#c96e86; --cream:#f5eee3; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; overflow:hidden; background:#fdfdfc; color:var(--ink); font-family:Gaegu,cursive; transition:.8s background; }
+    body.deco { background:var(--cream); }
+    .screen { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; }
+    .screen.on { display:flex; animation:appear .55s cubic-bezier(.2,1.3,.4,1) both; }
+    @keyframes appear { from{opacity:0;transform:scale(.84) translateY(12px)} to{opacity:1;transform:none} }
+    .cat { width:min(62vw,250px); filter:drop-shadow(4px 5px 8px rgba(60,40,30,.18)); animation:float 3s ease-in-out infinite; }
+    @keyframes float { 50%{transform:translateY(-8px) rotate(2deg)} }
+    .text { margin-top:14px; font-size:1.35rem; font-weight:700; line-height:1.35; }
+    .text small { display:block; font-size:1.15rem; font-weight:400; }
+    .title { font-family:"Playfair Display",serif; font-size:1.25rem; }
+    .buttons { display:flex; gap:18px; margin-top:18px; }
+    button { font:700 1.25rem Gaegu,cursive; color:#2a1d1a; background:#fff; border:2px solid #3b2f2a; border-radius:999px; padding:5px 30px; box-shadow:3px 4px 0 #c9953a; cursor:pointer; }
+    button:active { transform:translate(2px,3px); box-shadow:1px 1px 0 #c9953a; }
+    .gift { width:min(72vw,320px); cursor:pointer; animation:wiggle 1.2s ease-in-out infinite; }
+    @keyframes wiggle { 50%{transform:rotate(4deg) scale(1.04)} }
+    .gift.open { animation:boom .5s forwards; }
+    @keyframes boom { to{transform:scale(1.8) rotate(12deg);opacity:0} }
+    .envs { display:grid; grid-template-columns:repeat(2,min(42vw,180px)); gap:38px 14px; width:min(94vw,380px); }
+    .env { position:relative; width:100%; height:118px; transform:rotate(var(--r)); background:#dfb468; border:3px solid #3b2a2a; border-radius:5px; box-shadow:0 8px 15px rgba(60,40,30,.18); padding:0; }
+    .env:nth-child(even){ margin-top:24px; }
+    .env:before { content:""; position:absolute; inset:14px 18px auto; height:72px; background:#fffaf0; border:2px solid #b99a66; }
+    .env:after { content:""; position:absolute; left:0; right:0; top:-1px; height:62px; clip-path:polygon(0 0,100% 0,50% 100%); background:#d6a559; border-bottom:2px solid #3b2a2a; }
+    .seal { position:absolute; z-index:2; left:50%; top:50%; width:34px; height:34px; border-radius:50%; transform:translate(-50%,-50%); background:#d9435f; border:2px solid #3b2a2a; display:grid; place-items:center; color:#fff; font-size:20px; }
+    .env.done { opacity:.72; }
+    .env.done .seal { background:#7ea47a; }
+    .overlay { position:absolute; inset:0; z-index:10; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(43,29,20,.48); }
+    .overlay.on { display:flex; }
+    .letter { width:min(88vw,360px); max-height:82vh; overflow:auto; background:#efcb87; border:6px solid #fff4e6; border-radius:4px; box-shadow:0 14px 34px rgba(0,0,0,.35); padding:28px 22px 22px; font:700 1.35rem Caveat,cursive; line-height:1.3; transform:rotate(-1deg); }
+    .letter h2 { margin:0 0 10px; font:400 2.2rem "Great Vibes",cursive; }
+    .card { position:relative; width:min(92vw,380px); max-height:86vh; aspect-ratio:2/3; background:linear-gradient(145deg,#ecc880,#d6a654); border:8px solid #fff4e6; box-shadow:0 12px 28px rgba(60,40,30,.35); transform:rotate(-1deg); }
+    .card h2 { position:absolute; left:50%; top:5%; margin:0; width:100%; transform:translateX(-50%) rotate(-3deg); font:400 clamp(2.5rem,13vw,4.2rem)/.85 "Great Vibes",cursive; }
+    .card h2 span { display:block; }
+    .note { position:absolute; left:18%; right:10%; top:28%; bottom:12%; display:flex; flex-direction:column; justify-content:center; text-align:left; font:700 clamp(.95rem,4.2vw,1.25rem)/1.25 Caveat,cursive; }
+    .note p { margin:8px 0; }
+    .signature { text-align:right; color:#6a2a18; }
+    .sprinkle { position:fixed; pointer-events:none; z-index:20; animation:fly 1.1s ease-out forwards; }
+    @keyframes fly { to{transform:translate(var(--x),var(--y)) rotate(250deg);opacity:0} }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="screen on" id="s1">
+      <svg class="cat" viewBox="0 0 260 260" aria-label="cute cat">
+        <path d="M52 82L58 24l48 34M208 82l-6-58-48 34" fill="#f4e6d3" stroke="#3b2a2a" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse cx="130" cy="112" rx="82" ry="70" fill="#f4e6d3" stroke="#3b2a2a" stroke-width="4"/>
+        <ellipse cx="96" cy="110" rx="9" ry="12" fill="#3b2a2a"/><ellipse cx="164" cy="110" rx="9" ry="12" fill="#3b2a2a"/>
+        <circle cx="99" cy="106" r="3" fill="#fff"/><circle cx="167" cy="106" r="3" fill="#fff"/>
+        <path d="M130 127q-8 10-16 0m16 0q8 10 16 0" fill="none" stroke="#3b2a2a" stroke-width="3"/>
+        <ellipse cx="130" cy="203" rx="64" ry="48" fill="#f4e6d3" stroke="#3b2a2a" stroke-width="4"/>
+      </svg>
+      <div class="text">hey Eman! i made something for you<small>Will you see it?</small></div>
+      <div class="buttons"><button id="yes">yes</button><button id="no">no</button></div>
+    </section>
+
+    <section class="screen" id="s2">
+      <div class="title">HOW DARE YOUUU!</div>
+      <div class="buttons"><button id="back">BACK</button></div>
+    </section>
+
+    <section class="screen" id="s3">
+      <svg class="cat" viewBox="0 0 260 260">
+        <ellipse cx="130" cy="112" rx="82" ry="70" fill="#f4e6d3" stroke="#3b2a2a" stroke-width="4"/>
+        <path d="M52 82L58 24l48 34M208 82l-6-58-48 34" fill="#f4e6d3" stroke="#3b2a2a" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M82 112q12-18 24 0M154 112q12-18 24 0" fill="none" stroke="#3b2a2a" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="104" cy="145" rx="18" ry="13" fill="#f4e6d3" stroke="#3b2a2a" stroke-width="3"/>
+        <ellipse cx="156" cy="145" rx="18" ry="13" fill="#f4e6d3" stroke="#3b2a2a" stroke-width="3"/>
+      </svg>
+      <div class="text">Hehe!<small>click below for the surprise!!</small></div>
+      <div class="buttons"><button id="next">next</button></div>
+    </section>
+
+    <section class="screen" id="s4">
+      <svg class="gift" id="gift" viewBox="0 0 360 290" aria-label="open gift">
+        <ellipse cx="180" cy="80" rx="85" ry="62" fill="#f4e6d3" stroke="#3b2a2a" stroke-width="5"/>
+        <circle cx="150" cy="76" r="8" fill="#3b2a2a"/><circle cx="210" cy="76" r="8" fill="#3b2a2a"/>
+        <rect x="105" y="145" width="150" height="130" rx="8" fill="#fff" stroke="#3b2a2a" stroke-width="5"/>
+        <rect x="95" y="132" width="170" height="28" rx="8" fill="#fff" stroke="#3b2a2a" stroke-width="5"/>
+        <rect x="171" y="132" width="18" height="143" fill="#f5a3b8" stroke="#3b2a2a" stroke-width="3"/>
+        <ellipse cx="162" cy="124" rx="28" ry="17" transform="rotate(-20 162 124)" fill="#f5a3b8" stroke="#3b2a2a" stroke-width="4"/>
+        <ellipse cx="198" cy="124" rx="28" ry="17" transform="rotate(20 198 124)" fill="#f5a3b8" stroke="#3b2a2a" stroke-width="4"/>
+      </svg>
+      <div class="text" style="color:#a8647a">Happy new year Eman!!!<small>click on the gift box</small></div>
+    </section>
+
+    <section class="screen" id="s5">
+      <div class="envs" id="envs"></div>
+    </section>
+
+    <section class="screen" id="s6">
+      <div class="card">
+        <h2><span>Happy</span><span>New Year</span></h2>
+        <div class="note">
+          <p><b>Eman,</b></p>
+          <p>I just want to say <b>thank you</b> for being a part of my life. You were the <b>most beautiful part</b> of my last year and will be the same this new year as well. And I wanna start the <b>first moment</b> of this year with you.</p>
+          <p class="signature">~ my bestest friend, my bestest soul and my only one 🤍</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="overlay" id="overlay"><div class="letter" id="letter"></div></div>
+  <script>
+    const wishes=[
+      "Even if I mastered every language in the world, I would still be lost for words to describe you. You deserve books written on you about how beautiful is your soul.",
+      "May Allah remove all of your sadness and overthinking. You are a good woman Eman and a good friend too. Always stay precious as you are 💞.",
+      "I pray to Allah that may you succeed, be happy and keep that beautiful smile everyday and in every universe...",
+      "Btw I call you Meenu and Mano also, when I find myself talking to you in my mind 😭😭"
+    ];
+    const go=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');document.body.classList.toggle('deco',id==='s5'||id==='s6')};
+    document.getElementById('yes').onclick=()=>go('s3');
+    document.getElementById('no').onclick=()=>go('s2');
+    document.getElementById('back').onclick=()=>go('s1');
+    document.getElementById('next').onclick=()=>go('s4');
+    function sprinkle(){
+      for(let i=0;i<16;i++){const e=document.createElement('span');e.className='sprinkle';e.textContent=['💖','✨','🌸','💗'][i%4];e.style.left=(innerWidth/2)+'px';e.style.top=(innerHeight/2)+'px';e.style.setProperty('--x',((Math.random()-0.5)*260)+'px');e.style.setProperty('--y',(-90-Math.random()*170)+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}
+    }
+    document.getElementById('gift').onclick=e=>{
+      const g=e.currentTarget;if(g.classList.contains('open'))return;g.classList.add('open');sprinkle();setTimeout(()=>go('s5'),650);
+    };
+    const envs=document.getElementById('envs'),overlay=document.getElementById('overlay'),letter=document.getElementById('letter');
+    let busy=false,done=0;
+    wishes.forEach((wish,i)=>{
+      const env=document.createElement('button');env.className='env';env.style.setProperty('--r',[-2,2,1.5,-1.5][i%4]+'deg');env.innerHTML='<span class="seal">♡</span>';
+      env.onclick=()=>{
+        if(busy||env.classList.contains('done'))return;busy=true;env.classList.add('done');
+        letter.innerHTML='<h2>for you</h2><p>'+wish+'</p><button id="close">close</button>';overlay.classList.add('on');
+        document.getElementById('close').onclick=()=>{overlay.classList.remove('on');done++;busy=false;if(done===wishes.length)setTimeout(()=>{sprinkle();setTimeout(()=>go('s6'),900)},350)};
+      };
+      envs.appendChild(env);
+    });
+  </script>
+</body>
+</html>
